@@ -1,0 +1,25 @@
+{
+    "name": "interactive-fiction-syntax",
+    "displayName": "Interactive Fiction Syntax",
+    "description": "Syntax highlighting for .if files.",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.0.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [{
+            "id": "if",
+            "aliases": ["Interactive Fiction", "if"],
+            "extensions": [".if"],
+            "configuration": "./language-configuration.json"
+        }],
+        "grammars": [{
+            "language": "if",
+            "scopeName": "source.if",
+            "path": "./syntaxes/if.tmLanguage.json"
+        }]
+    }
+}

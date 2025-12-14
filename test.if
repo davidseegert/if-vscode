@@ -1,0 +1,78 @@
+\ 
+Du befindest dich in einem Flur. 
+An der Wand hängt ein großer Spiegel. 
+Rechts neben dem Spiegel steht ein Schirmständer.
+\ \ 
+\ Im Norden befindet sich eine Glaßtür welche in ein Treppenhaus führt.
+\ Im Osten führt ein Durchgang in die Küche.
+\ Im Süden kannst du durch eine dicke Eichentür ins Wohnzimmer gehen.
+\ Im Westen geht der Flur weiter.
+\ 
+
+! N
+    : goto treppenhaus_unten
+! O
+    : goto küche
+! S
+    : goto wohnzimmer
+! W
+    : goto flur_2
+
+! test
+    : goto test
+
+! calc
+    : goto calc 
+
+Wie siet es mit ! so einer Zeile aus?
+
+@ Spiegel
+    Der Spiegel ist fast so groß wie eine Schaufensterscheibe und nimmt die ganze Wand ein.
+    Im Spiegel sieht dich eine hässliche Fratze an.
+
+@ Schirmständer
+    Ein roter Schirmständer aus Plastik. 
+    ? not player_has schirm
+        In ihm befinden sich ein Regenschirm.
+    ? has schirm
+        Der Schirmständer ist leer.
+
+@ Schirm
+@ Altschirm
+@ Regenschirm
+@ Altschirm2
+    Ein schwarzer Regenschirm.
+    ! öffne
+        Du hast den Schirm geöffnet
+
+    ! schließe
+        Du hast den Schirm geschlossen
+
+    ! nimm
+        ? has schirm
+            Du hast den Schirm schon genommen.
+        ? not has schirm
+            : set inventory schirm 1
+            Du nimmst den Schirm aus dem Schirmständer.
+
+@ Geld
+    Hier ist Geld...
+    ! nimm
+        : take geld
+        Du hast jetzt @Geld Geld
+
+@ Teppich
+    Ein schöner Teppich
+    ! schau
+        Du schaust
+    ! schau unter
+        Da ist nichts.
+
+@ a
+    ! b
+        Dies ist ein
+        etwas längerer
+        ? 1
+            Test
+        ? 0
+            Wird nicht ausgeführt

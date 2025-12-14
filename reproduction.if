@@ -1,0 +1,13 @@
+' Normal cases
+$variable
+@object
+!command
+#room
+
+' Complex cases (failing)
+#room@object$test
+@@globalObject!command
+@localObject!command
+$variable@object
+
+This line don't has a comment.
