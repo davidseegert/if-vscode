@@ -57,13 +57,24 @@
           }
         },
         {
-          "match": "(\\$)\\s*([^\\s@$!#]+)",
+          "match": "(\\$)\\s*([^\\s@$!#&]+)",
           "captures": {
             "1": {
               "name": "variable.parameter"
             },
             "2": {
               "name": "variable.parameter"
+            }
+          }
+        },
+        {
+          "match": "(&)\\s*([^\\s@$!#&]+)",
+          "captures": {
+            "1": {
+              "name": "variable.other"
+            },
+            "2": {
+              "name": "variable.other"
             }
           }
         },
