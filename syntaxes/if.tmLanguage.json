@@ -23,7 +23,7 @@
     "keywords": {
       "patterns": [
         {
-          "match": "^\\s*(\\?|:|;|~|=)",
+          "match": "^\\s*(\\?|:|;|~|=|>)",
           "captures": {
             "1": {
               "name": "keyword.control"
