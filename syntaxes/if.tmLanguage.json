@@ -10,119 +10,475 @@
       "include": "#strings"
     },
     {
+      "include": "#protocol"
+    },
+    {
+      "include": "#command-placeholders"
+    },
+    {
       "include": "#keywords"
     },
     {
       "include": "#entities"
     },
     {
+      "include": "#builtins"
+    },
+    {
+      "include": "#operators"
+    },
+    {
       "include": "#constants"
     }
   ],
   "repository": {
-    "keywords": {
+    "comments": {
       "patterns": [
         {
-          "match": "^\\s*(\\?|:|;|~|=|>)",
-          "captures": {
-            "1": {
-              "name": "keyword.control"
-            }
-          }
-        }
-      ]
-    },
-    "entities": {
-      "patterns": [
-        {
-          "match": "(@@?)\\s*([^\\s@$!#]+)",
-          "captures": {
-            "1": {
-              "name": "entity.name.type"
-            },
-            "2": {
-              "name": "entity.name.type"
-            }
-          }
-        },
-        {
-          "match": "(!)\\s*([^\\s@$!#]+)",
-          "captures": {
-            "1": {
-              "name": "entity.name.function"
-            },
-            "2": {
-              "name": "entity.name.function"
-            }
-          }
-        },
-        {
-          "match": "(\\$)\\s*([^\\s@$!#&]+)",
-          "captures": {
-            "1": {
-              "name": "variable.parameter"
-            },
-            "2": {
-              "name": "variable.parameter"
-            }
-          }
-        },
-        {
-          "match": "(&)\\s*([^\\s@$!#&]+)",
-          "captures": {
-            "1": {
-              "name": "variable.other"
-            },
-            "2": {
-              "name": "variable.other"
-            }
-          }
-        },
-        {
-          "match": "(#)\\s*([^\\s@$!#]+)",
-          "captures": {
-            "1": {
-              "name": "variable.language"
-            },
-            "2": {
-              "name": "variable.language"
-            }
-          }
+          "name": "comment.line.apostrophe.if",
+          "match": "(?:^\\s*|(?<=\\s))'.*$"
         }
       ]
     },
     "strings": {
       "patterns": [
         {
-          "name": "string.quoted.double",
+          "name": "string.quoted.double.if",
           "begin": "\"",
           "end": "\"",
           "patterns": [
             {
-              "name": "constant.character.escape",
+              "name": "constant.character.escape.if",
               "match": "\\\\."
+            },
+            {
+              "name": "variable.other.interpolated.if",
+              "match": "(\\$\\$|\\$|\\&)[a-zA-Z0-9_]+"
             }
           ]
+        }
+      ]
+    },
+    "protocol": {
+      "patterns": [
+        {
+          "name": "meta.tag.protocol.if",
+          "match": "(\\[\\[)(.*?)(\\]\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.if"
+            },
+            "2": {
+              "name": "entity.name.tag.protocol.if"
+            },
+            "3": {
+              "name": "punctuation.definition.tag.end.if"
+            }
+          }
+        }
+      ]
+    },
+    "command-placeholders": {
+      "patterns": [
+        {
+          "name": "meta.placeholder.command.if",
+          "match": "(<)(number|word)(\\$)([a-zA-Z0-9_]+)(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.placeholder.begin.if"
+            },
+            "2": {
+              "name": "storage.type.placeholder.if"
+            },
+            "3": {
+              "name": "punctuation.definition.variable.if"
+            },
+            "4": {
+              "name": "variable.parameter.placeholder.if"
+            },
+            "5": {
+              "name": "punctuation.definition.placeholder.end.if"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "^\\s*(:)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.script.clear.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(;)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.script.preserve.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(\\?)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.conditional.if.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(~)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.conditional.else.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(%)([a-zA-Z0-9_]+)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.loop.iterator.if"
+            },
+            "2": {
+              "name": "variable.other.loop.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(%)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.loop.while.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(>)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.choice.if"
+            }
+          }
+        },
+        {
+          "match": "(?:^\\s*|(?<=\\s)|(?=\\s|$))\\.\\.",
+          "name": "keyword.operator.continuation.if"
+        }
+      ]
+    },
+    "entities": {
+      "patterns": [
+        {
+          "match": "(#)([a-zA-Z0-9_]+)(@)([a-zA-Z0-9_]+)(\\$)([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.room.if"
+            },
+            "2": {
+              "name": "entity.name.section.room.if"
+            },
+            "3": {
+              "name": "punctuation.definition.object.if"
+            },
+            "4": {
+              "name": "entity.name.type.object.if"
+            },
+            "5": {
+              "name": "punctuation.definition.variable.if"
+            },
+            "6": {
+              "name": "variable.other.member.if"
+            }
+          }
+        },
+        {
+          "match": "(#)([a-zA-Z0-9_]+)(@)([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.room.if"
+            },
+            "2": {
+              "name": "entity.name.section.room.if"
+            },
+            "3": {
+              "name": "punctuation.definition.object.if"
+            },
+            "4": {
+              "name": "entity.name.type.object.if"
+            }
+          }
+        },
+        {
+          "match": "(#)([a-zA-Z0-9_]+)(\\$)([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.room.if"
+            },
+            "2": {
+              "name": "entity.name.section.room.if"
+            },
+            "3": {
+              "name": "punctuation.definition.variable.if"
+            },
+            "4": {
+              "name": "variable.other.room.if"
+            }
+          }
+        },
+        {
+          "match": "(@@?)([a-zA-Z0-9_]+)(\\$)([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.object.if"
+            },
+            "2": {
+              "name": "entity.name.type.object.if"
+            },
+            "3": {
+              "name": "punctuation.definition.variable.if"
+            },
+            "4": {
+              "name": "variable.other.member.if"
+            }
+          }
+        },
+        {
+          "match": "(@@?)([a-zA-Z0-9_]+)(!)([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.object.if"
+            },
+            "2": {
+              "name": "entity.name.type.object.if"
+            },
+            "3": {
+              "name": "punctuation.definition.command.if"
+            },
+            "4": {
+              "name": "entity.name.function.command.if"
+            }
+          }
+        },
+        {
+          "match": "(\\$)([a-zA-Z0-9_]+)(@)([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.if"
+            },
+            "2": {
+              "name": "variable.other.if"
+            },
+            "3": {
+              "name": "punctuation.definition.object.if"
+            },
+            "4": {
+              "name": "entity.name.type.object.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(@@?)\\s*([a-zA-Z0-9_]+)(?:\\s*(,)\\s*([a-zA-Z0-9_\\s]+?))?(?=\\s*<|\\s*$|\\s*')",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.object.if"
+            },
+            "2": {
+              "name": "entity.name.type.class.object.if"
+            },
+            "3": {
+              "name": "punctuation.separator.comma.if"
+            },
+            "4": {
+              "name": "entity.other.attribute-name.object.adjective.if"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(!)\\s*([a-zA-Z0-9_]+(?:\\s+[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.command.if"
+            },
+            "2": {
+              "name": "entity.name.function.command.if"
+            }
+          }
+        },
+        {
+          "match": "(\\$_[a-zA-Z0-9_]+)\\b",
+          "name": "variable.language.system.if"
+        },
+        {
+          "match": "(#command)\\b",
+          "name": "variable.language.command.if"
+        },
+        {
+          "match": "(\\$\\$)\\s*([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.global.if"
+            },
+            "2": {
+              "name": "variable.other.global.if"
+            }
+          }
+        },
+        {
+          "match": "(&)\\s*([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.temp.if"
+            },
+            "2": {
+              "name": "variable.other.temp.if"
+            }
+          }
+        },
+        {
+          "match": "(\\$)\\s*([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.if"
+            },
+            "2": {
+              "name": "variable.other.if"
+            }
+          }
+        },
+        {
+          "match": "(#)\\s*([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.room.if"
+            },
+            "2": {
+              "name": "entity.name.section.room.if"
+            }
+          }
+        },
+        {
+          "match": "(@@?)\\s*([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.object.if"
+            },
+            "2": {
+              "name": "entity.name.type.object.if"
+            }
+          }
+        },
+        {
+          "match": "(!)\\s*([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.command.if"
+            },
+            "2": {
+              "name": "entity.name.function.command.if"
+            }
+          }
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "keyword.control.game.if",
+          "match": "\\b(goto|look|save|load|reset|quit|cls)\\b"
+        },
+        {
+          "name": "support.function.builtin.stack.if",
+          "match": "\\b(print|stack|stack_size)\\b"
+        },
+        {
+          "name": "support.function.builtin.variable.if",
+          "match": "\\b(set|get)\\b"
+        },
+        {
+          "name": "support.function.builtin.inventory.if",
+          "match": "\\b(take|drop|use|has|inventory|display_inventory|i|inv)\\b"
+        },
+        {
+          "name": "support.function.builtin.input.if",
+          "match": "\\b(input|input_word|input_number|input_float|input_password)\\b"
+        },
+        {
+          "name": "support.function.builtin.logic.if",
+          "match": "\\b(not|random)\\b"
+        },
+        {
+          "name": "support.function.builtin.mud.if",
+          "match": "\\b(say|whisper|give|online|create_user|login|logout|change_password|change_username|delete_user)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "(<)\\s*([a-zA-Z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.inheritance.if"
+            },
+            "2": {
+              "name": "entity.other.inherited-class.if"
+            }
+          }
+        },
+        {
+          "name": "keyword.operator.comparison.if",
+          "match": "(?:(?<=\\s)|^)(!=|<=|>=|=|<|>)(?=\\s|$)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.if",
+          "match": "(?:(?<=\\s)|^)(\\+|-|\\*|\\/)(?=\\s|$)"
         }
       ]
     },
     "constants": {
       "patterns": [
         {
-          "name": "constant.numeric",
+          "name": "meta.range.numeric.if",
+          "match": "\\b([0-9]+)(\\.\\.)([0-9]+)\\b",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.range.start.if"
+            },
+            "2": {
+              "name": "keyword.operator.range.if"
+            },
+            "3": {
+              "name": "constant.numeric.range.end.if"
+            }
+          }
+        },
+        {
+          "name": "constant.numeric.float.if",
+          "match": "\\b[0-9]+\\.[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.if",
           "match": "\\b[0-9]+\\b"
         },
         {
-          "name": "constant.character.escape",
-          "match": "\\\\"
-        }
-      ]
-    },
-    "comments": {
-      "patterns": [
+          "name": "constant.language.boolean.if",
+          "match": "\\b(true|false)\\b"
+        },
         {
-          "name": "comment.line",
-          "match": "(^|\\s)'\\s.*"
+          "name": "constant.language.error.if",
+          "match": "\\bERROR\\b"
+        },
+        {
+          "name": "constant.language.location.if",
+          "match": "\\b_inventory\\b"
+        },
+        {
+          "name": "constant.character.escape.linebreak.if",
+          "match": "(?:\\\\n)+|\\\\(?=\\s|$)"
         }
       ]
     }
