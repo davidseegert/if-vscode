@@ -1,0 +1,7 @@
+._*
+.DS_Store
+out/
+node_modules/
+.vscode-test/
+*.vsix
+bin/

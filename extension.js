@@ -33,6 +33,8 @@ class LSPClient {
         if (folders && folders.length > 0) {
             const root = folders[0].uri.fsPath;
             const candidates = [
+                { command: path.join(root, 'if-lang', binName), args: [] },
+                { command: path.join(root, 'if-lang', 'if'), args: ['--lsp'] },
                 { command: path.join(root, 'if', binName), args: [] },
                 { command: path.join(root, binName), args: [] },
                 { command: path.join(root, 'if', 'if'), args: ['--lsp'] },
