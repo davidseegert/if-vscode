@@ -1,11 +1,15 @@
 {
     "name": "interactive-fiction-syntax",
-    "displayName": "Interactive Fiction Syntax",
-    "description": "Syntax highlighting for .if files.",
-    "version": "0.0.1",
+    "displayName": "Interactive Fiction (.if)",
+    "description": "Syntax highlighting and Language Server (LSP) for Interactive Fiction (.if) files.",
+    "version": "0.1.0",
     "engines": {
-        "vscode": "^1.0.0"
+        "vscode": "^1.60.0"
     },
+    "main": "./extension.js",
+    "activationEvents": [
+        "onLanguage:if"
+    ],
     "categories": [
         "Programming Languages"
     ],
@@ -20,6 +24,20 @@
             "language": "if",
             "scopeName": "source.if",
             "path": "./syntaxes/if.tmLanguage.json"
-        }]
+        }],
+        "commands": [{
+            "command": "if.restartLanguageServer",
+            "title": "Interactive Fiction: Restart Language Server"
+        }],
+        "configuration": {
+            "title": "Interactive Fiction",
+            "properties": {
+                "if.languageServer.path": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional custom path to the 'if-lsp' executable. Leave empty to use the bundled language server or workspace binary."
+                }
+            }
+        }
     }
 }
