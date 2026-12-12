@@ -34,3 +34,5 @@ This builds `if-lsp` from `../if-lang` into `bin/if-lsp`, packages the `.vsix`, 
 
 - **Engine & Compiler (`if-lang`)**: <https://github.com/davidseegert/if-lang>
 - **Website & Docs (`if-website`)**: <https://github.com/davidseegert/if-website>
+- **Zed Extension (`if-zed`)**: <https://github.com/davidseegert/if-zed>
+- **Agent Skills (`if-skill`)**: <https://github.com/davidseegert/if-skills>

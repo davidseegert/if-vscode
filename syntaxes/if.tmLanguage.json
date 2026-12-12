@@ -430,7 +430,7 @@
         },
         {
           "name": "support.function.builtin.inventory.if",
-          "match": "\\b(player_take|player_drop|player_use|player_has|player_inventory|object_move|object_hide|object_show)\\b"
+          "match": "\\b(player_take|player_drop|player_use|player_has|player_inventory|player_inventory_print|object_move|object_hide|object_show|object_parent|object_inside|object_count|object_children_print|object_children)\\b"
         },
         {
           "name": "support.function.builtin.input.if",
