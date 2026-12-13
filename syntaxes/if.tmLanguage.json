@@ -13,6 +13,9 @@
       "include": "#protocol"
     },
     {
+      "include": "#preformatted"
+    },
+    {
       "include": "#command-placeholders"
     },
     {
@@ -91,6 +94,38 @@
               "name": "punctuation.definition.tag.end.if"
             }
           }
+        }
+      ]
+    },
+    "preformatted": {
+      "patterns": [
+        {
+          "name": "meta.preformatted.if",
+          "begin": "^\\s*(\\|)",
+          "end": "$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.preformatted.if"
+            }
+          },
+          "patterns": [
+            {
+              "name": "variable.language.system.if",
+              "match": "(?:\\$_[\\p{L}\\p{N}_]+|#_hidden)\\b"
+            },
+            {
+              "name": "variable.other.compound.if",
+              "match": "(?:#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?|@@?[\\p{L}\\p{N}_]+)\\$[\\p{L}\\p{N}_]+"
+            },
+            {
+              "name": "variable.other.constant.global.if",
+              "match": "\\$\\$[\\p{L}\\p{N}_]+"
+            },
+            {
+              "name": "variable.other.if",
+              "match": "(?:\\$|\\&)[\\p{L}\\p{N}_]+"
+            }
+          ]
         }
       ]
     },
