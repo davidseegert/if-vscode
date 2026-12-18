@@ -90,15 +90,30 @@ class LSPClient {
             ? folders.map((f) => ({ uri: f.uri.toString(), name: f.name }))
             : [];
 
-        await this.sendRequest('initialize', {
+        const initResult = await this.sendRequest('initialize', {
             processId: process.pid,
             rootUri,
             workspaceFolders,
             capabilities: {}
         });
 
+        this.checkVersionCompatibility(initResult);
         this.sendNotification('initialized', {});
         return true;
+    }
+
+    checkVersionCompatibility(initResult) {
+        const srvVer = initResult && initResult.serverInfo && initResult.serverInfo.version;
+        const extVer = this.context.extension && this.context.extension.packageJSON && this.context.extension.packageJSON.version;
+        if (!srvVer || !extVer) {
+            return;
+        }
+        const majorMinor = (v) => String(v).replace(/^v/, '').split(/[-+]/)[0].split('.').slice(0, 2).join('.');
+        if (majorMinor(srvVer) !== majorMinor(extVer)) {
+            const msg = `if-lsp (${srvVer}) and if-vscode (${extVer}) have different major.minor versions. Update them to the same ${majorMinor(srvVer)}.x series for full compatibility.`;
+            this.output.appendLine(`Warning: ${msg}`);
+            vscode.window.showWarningMessage(msg);
+        }
     }
 
     onData(chunk) {

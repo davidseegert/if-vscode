@@ -403,15 +403,51 @@
           }
         },
         {
-          "match": "^\\s*(\\^)\\s*([\\p{L}\\p{N}_]+)",
-          "captures": {
+          "begin": "^\\s*(\\^)\\s*([\\p{L}\\p{N}_]+)",
+          "beginCaptures": {
             "1": {
               "name": "punctuation.definition.word.if"
             },
             "2": {
               "name": "entity.name.function.word.if"
             }
-          }
+          },
+          "end": "$|(?=')",
+          "patterns": [
+            {
+              "match": "(<)(?i:number|integer|int|float|string|text|boolean|bool|room|object|word)(&)([\\p{L}\\p{N}_]+)(>)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.tag.begin.if"
+                },
+                "2": {
+                  "name": "punctuation.definition.variable.temp.if"
+                },
+                "3": {
+                  "name": "variable.other.temp.if"
+                },
+                "4": {
+                  "name": "punctuation.definition.tag.end.if"
+                }
+              },
+              "name": "variable.parameter.typed.if"
+            },
+            {
+              "match": "(&)([\\p{L}\\p{N}_]+)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.variable.temp.if"
+                },
+                "2": {
+                  "name": "variable.other.temp.if"
+                }
+              }
+            },
+            {
+              "match": "(?<=\\s)\\.\\.\\.(?=\\s|$|')",
+              "name": "keyword.operator.variadic.if"
+            }
+          ]
         },
         {
           "match": "(\\^\\^?)([\\p{L}\\p{N}_]+)",
@@ -515,11 +551,11 @@
       "patterns": [
         {
           "name": "keyword.control.game.if",
-          "match": "\\b(goto|look|stack_clear|break|continue|return|call|word_of|reset|save|load|quit)\\b"
+          "match": "\\b(goto|look|stack_clear|break|ai|continue|return|call|word_of|reset|save|load|quit)\\b"
         },
         {
           "name": "support.function.builtin.stack.if",
-          "match": "\\b(print|stack|stack_size|dup|drop|swap|over|mod|min|max|floor|abs|pick|str_concat|str_contains|str_len|str_lower|str_upper|str_trim|str_starts_with|str_ends_with|str_split|to_number)\\b"
+          "match": "\\b(print|stack|stack_size|dup|drop|swap|over|mod|min|max|floor|abs|time_ms|pick|str_concat|str_contains|str_len|str_lower|str_upper|str_trim|str_starts_with|str_ends_with|str_split|to_number)\\b"
         },
         {
           "name": "support.function.builtin.variable.if",
