@@ -4,7 +4,7 @@ Syntax highlighting and Language Server (`if-lsp`) support for Interactive Ficti
 
 ## Features
 
-- **Syntax Highlighting**: TextMate grammar (`syntaxes/if.tmLanguage.json`) for `.if` comments, objects, commands, stack scripts, conditionals, loops, choices, variables, and `[[...]]` media tags.
+- **Syntax Highlighting**: TextMate grammar (`syntaxes/if.tmLanguage.json`) for `.if` comments, objects, commands, stack scripts, conditionals, loops, choices, variables, and `<# ... #>` media tags.
 - **Language Server (`if-lsp`)**: Live diagnostics, hover docs, go-to-definition, and completions over stdio (auto-detects bundled `bin/if-lsp`, a workspace `if-lsp`/`if --lsp` binary, or `PATH`).
 - **Command**: `Interactive Fiction: Restart Language Server` (`if.restartLanguageServer`).
 

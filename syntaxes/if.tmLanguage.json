@@ -82,7 +82,7 @@
       "patterns": [
         {
           "name": "meta.tag.protocol.if",
-          "match": "(\\[\\[)(.*?)(\\]\\])",
+          "match": "(<#)(.*?)(#>)",
           "captures": {
             "1": {
               "name": "punctuation.definition.tag.begin.if"
