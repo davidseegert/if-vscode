@@ -82,18 +82,44 @@
       "patterns": [
         {
           "name": "meta.tag.protocol.if",
-          "match": "(<#)(.*?)(#>)",
-          "captures": {
+          "contentName": "entity.name.tag.protocol.if",
+          "begin": "(<#)(\\s*/?[\\p{L}\\p{N}_]+)",
+          "beginCaptures": {
             "1": {
               "name": "punctuation.definition.tag.begin.if"
             },
             "2": {
               "name": "entity.name.tag.protocol.if"
-            },
-            "3": {
+            }
+          },
+          "end": "(#>)",
+          "endCaptures": {
+            "1": {
               "name": "punctuation.definition.tag.end.if"
             }
-          }
+          },
+          "patterns": [
+            {
+              "name": "constant.other.color.rgb-value.if",
+              "match": "#[0-9a-fA-F]{3,8}"
+            },
+            {
+              "name": "variable.language.system.interpolated.if",
+              "match": "(?:\\$_[\\p{L}\\p{N}_]+|#_hidden)\\b"
+            },
+            {
+              "name": "variable.other.interpolated.compound.if",
+              "match": "(?:#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?|@@?[\\p{L}\\p{N}_]+)\\$[\\p{L}\\p{N}_]+"
+            },
+            {
+              "name": "variable.other.constant.global.interpolated.if",
+              "match": "\\$\\$[\\p{L}\\p{N}_]+"
+            },
+            {
+              "name": "variable.other.interpolated.if",
+              "match": "(?:\\$|\\&)[\\p{L}\\p{N}_]+"
+            }
+          ]
         }
       ]
     },
@@ -132,8 +158,23 @@
     "command-placeholders": {
       "patterns": [
         {
+          "name": "meta.placeholder.command.anonymous.if",
+          "match": "(<)((?i:text|word|number|float|object))(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.placeholder.begin.if"
+            },
+            "2": {
+              "name": "storage.type.placeholder.if"
+            },
+            "3": {
+              "name": "punctuation.definition.placeholder.end.if"
+            }
+          }
+        },
+        {
           "name": "meta.placeholder.command.if",
-          "match": "(<)(number|word|object|text)(\\$)([\\p{L}\\p{N}_]+)(>)",
+          "match": "(<)((?i:text|word|number|float|password|object|integer|int|string|boolean|bool|room))(\\$\\$|\\$|&)([\\p{L}\\p{N}_]+)(:[^\\s>]+)?(>)",
           "captures": {
             "1": {
               "name": "punctuation.definition.placeholder.begin.if"
@@ -148,9 +189,16 @@
               "name": "variable.parameter.placeholder.if"
             },
             "5": {
+              "name": "constant.numeric.range.if"
+            },
+            "6": {
               "name": "punctuation.definition.placeholder.end.if"
             }
           }
+        },
+        {
+          "name": "keyword.operator.ellipsis.if",
+          "match": "\\.\\.\\."
         }
       ]
     },
@@ -461,12 +509,18 @@
           }
         },
         {
-          "match": "^\\s*(!)\\s*([\\p{L}\\p{N}_]+(?:\\s+[\\p{L}\\p{N}_]+)*)",
+          "match": "^\\s*(!)\\s*([\\p{L}\\p{N}_]+(?:\\s+[\\p{L}\\p{N}_]+)*)(?:\\s*(,)\\s*([\\p{L}\\p{N}_]+(?:\\s+[\\p{L}\\p{N}_]+)*))?",
           "captures": {
             "1": {
               "name": "punctuation.definition.command.if"
             },
             "2": {
+              "name": "entity.name.function.command.if"
+            },
+            "3": {
+              "name": "punctuation.separator.comma.if"
+            },
+            "4": {
               "name": "entity.name.function.command.if"
             }
           }
@@ -513,7 +567,7 @@
           }
         },
         {
-          "match": "(#)\\s*([\\p{L}\\p{N}_]+)",
+          "match": "(#)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.room.if"
@@ -524,7 +578,7 @@
           }
         },
         {
-          "match": "(@@?)\\s*([\\p{L}\\p{N}_]+)",
+          "match": "(@@?)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.object.if"
@@ -535,7 +589,7 @@
           }
         },
         {
-          "match": "(!)\\s*([\\p{L}\\p{N}_]+)",
+          "match": "(!)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
               "name": "punctuation.definition.command.if"
