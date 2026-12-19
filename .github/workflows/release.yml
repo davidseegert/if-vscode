@@ -27,10 +27,10 @@ jobs:
             exit 1
           fi
 
-      - name: Package universal VSIX
+      - name: Package VSIX
         run: |
           mkdir -p dist
-          npx --yes @vscode/vsce package --allow-missing-repository --out dist/interactive-fiction-syntax.vsix
+          npx --yes @vscode/vsce package --out dist/interactive-fiction-syntax.vsix
           (cd dist && sha256sum interactive-fiction-syntax.vsix > SHA256SUMS.txt)
 
       - name: Publish GitHub Release

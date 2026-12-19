@@ -1,8 +1,18 @@
 {
     "name": "interactive-fiction-syntax",
     "displayName": "Interactive Fiction (.if)",
-    "description": "Syntax highlighting and Language Server (LSP) for Interactive Fiction (.if) files.",
+    "description": "Syntax highlighting and Language Server (LSP) client for Interactive Fiction (.if) files. Requires if-lang (if or if-lsp) on PATH for language features.",
     "version": "0.1.0",
+    "publisher": "davidseegert",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/davidseegert/if-vscode.git"
+    },
+    "homepage": "https://github.com/davidseegert/if-vscode#readme",
+    "bugs": {
+        "url": "https://github.com/davidseegert/if-vscode/issues"
+    },
     "engines": {
         "vscode": "^1.60.0"
     },
@@ -35,7 +45,7 @@
                 "if.languageServer.path": {
                     "type": "string",
                     "default": "",
-                    "description": "Optional custom path to the 'if-lsp' executable. Leave empty to use the bundled language server or workspace binary."
+                    "description": "Optional custom path to an if-lsp executable or the unified if binary (--lsp is passed automatically for if). Leave empty to use workspace binaries or PATH (if-lsp, then if --lsp)."
                 }
             }
         }

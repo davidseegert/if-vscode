@@ -5,6 +5,41 @@ const cp = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
+function isExecutableFile(candidate) {
+    try {
+        if (!fs.statSync(candidate).isFile()) {
+            return false;
+        }
+        fs.accessSync(candidate, fs.constants.X_OK);
+        return true;
+    } catch (_) {
+        return false;
+    }
+}
+
+function findOnPath(name) {
+    const pathEnv = process.env.PATH || '';
+    const dirs = pathEnv.split(path.delimiter).filter(Boolean);
+    const exts = process.platform === 'win32'
+        ? (process.env.PATHEXT || '.EXE;.CMD;.BAT;.COM').split(';').filter(Boolean)
+        : [''];
+    for (const dir of dirs) {
+        for (const ext of exts) {
+            const candidate = path.join(dir, name + ext);
+            if (isExecutableFile(candidate)) {
+                return candidate;
+            }
+        }
+    }
+    return null;
+}
+
+function commandForPath(binaryPath) {
+    const base = path.basename(binaryPath).toLowerCase();
+    const isUnified = base === 'if' || base === 'if.exe';
+    return { command: binaryPath, args: isUnified ? ['--lsp'] : [] };
+}
+
 class LSPClient {
     constructor(context, outputChannel, diagnosticCollection) {
         this.context = context;
@@ -20,38 +55,49 @@ class LSPClient {
         const config = vscode.workspace.getConfiguration('if');
         const customPath = config.get('languageServer.path');
         if (customPath && customPath.trim() !== '') {
-            return { command: customPath.trim(), args: [] };
-        }
-
-        const binName = process.platform === 'win32' ? 'if-lsp.exe' : 'if-lsp';
-        const bundled = path.join(this.context.extensionPath, 'bin', binName);
-        if (fs.existsSync(bundled)) {
-            return { command: bundled, args: [] };
+            return commandForPath(customPath.trim());
         }
 
         const folders = vscode.workspace.workspaceFolders;
         if (folders && folders.length > 0) {
             const root = folders[0].uri.fsPath;
+            const binName = process.platform === 'win32' ? 'if-lsp.exe' : 'if-lsp';
+            const ifName = process.platform === 'win32' ? 'if.exe' : 'if';
             const candidates = [
-                { command: path.join(root, 'if-lang', binName), args: [] },
-                { command: path.join(root, 'if-lang', 'if'), args: ['--lsp'] },
-                { command: path.join(root, 'if', binName), args: [] },
-                { command: path.join(root, binName), args: [] },
-                { command: path.join(root, 'if', 'if'), args: ['--lsp'] },
-                { command: path.join(root, 'if'), args: ['--lsp'] }
+                path.join(root, 'if-lang', binName),
+                path.join(root, 'if-lang', ifName),
+                path.join(root, binName),
+                path.join(root, ifName),
+                path.join(root, 'if', binName),
+                path.join(root, 'if', ifName)
             ];
-            for (const c of candidates) {
-                if (fs.existsSync(c.command) && fs.statSync(c.command).isFile()) {
-                    return c;
+            for (const candidate of candidates) {
+                if (isExecutableFile(candidate)) {
+                    return commandForPath(candidate);
                 }
             }
         }
 
-        return { command: binName, args: [] };
+        const lspOnPath = findOnPath('if-lsp');
+        if (lspOnPath) {
+            return { command: lspOnPath, args: [] };
+        }
+        const ifOnPath = findOnPath('if');
+        if (ifOnPath) {
+            return { command: ifOnPath, args: ['--lsp'] };
+        }
+        return null;
     }
 
     async start() {
-        const { command, args } = this.resolveServerCommand();
+        const resolved = this.resolveServerCommand();
+        if (!resolved) {
+            const message = 'Interactive Fiction language server not found. Install if-lang (if or if-lsp) and make sure it is on PATH, or set "if.languageServer.path".';
+            this.output.appendLine(message);
+            vscode.window.showWarningMessage(message);
+            return false;
+        }
+        const { command, args } = resolved;
         this.output.appendLine(`Starting .if Language Server: ${command} ${args.join(' ')}`);
 
         try {
