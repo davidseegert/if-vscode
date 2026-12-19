@@ -5,7 +5,7 @@ EXT_VER=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' pack
 LANG_VER=$(git -C ../if-lang describe --tags --dirty 2>/dev/null || true)
 LDFLAGS="-s -w"
 if [ -n "$LANG_VER" ]; then
-    LDFLAGS="$LDFLAGS -X seegert.org/interactive-fiction/pkg/version.Version=$LANG_VER"
+    LDFLAGS="$LDFLAGS -X github.com/davidseegert/if-lang/pkg/version.Version=$LANG_VER"
 fi
 
 mkdir -p bin
