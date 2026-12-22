@@ -1,11 +1,11 @@
-# Interactive Fiction (`.if`) VS Code Extension
+# Interactive Fiction (`.if`, `.iftest`) VS Code Extension
 
-Syntax highlighting and Language Server (`if-lsp`) support for Interactive Fiction (`.if`) projects in Visual Studio Code.
+Syntax highlighting for Interactive Fiction (`.if`) files and story tests (`.iftest`), plus Language Server (`if-lsp`) support for `.if` projects in Visual Studio Code.
 
 ## Features
 
-- **Syntax Highlighting**: TextMate grammar (`syntaxes/if.tmLanguage.json`) for `.if` comments, objects, commands, stack scripts, conditionals, loops, choices, variables, and `<# ... #>` media tags.
-- **Language Server (`if-lsp`)**: Live diagnostics, hover docs, go-to-definition, and completions over stdio. Requires a separate `if-lang` installation (not bundled); detects a workspace `if-lsp`/`if` binary or `if-lsp`/`if --lsp` on `PATH`.
+- **Syntax Highlighting**: TextMate grammars for `.if` files (`syntaxes/if.tmLanguage.json` — comments, objects, commands, stack scripts, conditionals, loops, choices, variables, and `<# ... #>` media tags) and `.iftest` story tests (`syntaxes/iftest.tmLanguage.json` — adds `TEST`, `INPUT`, `OUTPUT`, and `EXPECT` directives on top of the `.if` grammar).
+- **Language Server (`if-lsp`, `.if` files)**: Live diagnostics, hover docs, go-to-definition, and completions over stdio. Requires a separate `if-lang` installation (not bundled); detects a workspace `if-lsp`/`if` binary or `if-lsp`/`if --lsp` on `PATH`.
 - **Command**: `Interactive Fiction: Restart Language Server` (`if.restartLanguageServer`).
 
 ## Requirements

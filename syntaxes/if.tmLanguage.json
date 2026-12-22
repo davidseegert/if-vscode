@@ -617,7 +617,7 @@
         },
         {
           "name": "support.function.builtin.inventory.if",
-          "match": "\\b(player_take|player_drop|player_use|player_has|player_inventory_print|player_inventory|ambiguous_objects|object_move|object_parent|object_inside|object_count|object_children_print|object_children|objects_here|room_name|object_name|current_room_name|current_object_name|object_hide|object_show)\\b"
+          "match": "\\b(player_take|player_drop|player_use|player_has|player_inventory_print|player_inventory|ambiguous_objects|object_move|object_parent|object_inside|object_count|object_children_print|object_children|objects_here|object_moved|object_describe|room_name|object_name|current_room_name|current_object_name|object_hide|object_show)\\b"
         },
         {
           "name": "support.function.builtin.logic.if",

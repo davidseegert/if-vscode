@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "if-test",
+  "scopeName": "source.iftest",
+  "patterns": [
+    {
+      "include": "#test-directives"
+    },
+    {
+      "include": "source.if"
+    }
+  ],
+  "repository": {
+    "test-directives": {
+      "patterns": [
+        {
+          "name": "meta.directive.test.iftest",
+          "match": "^\\s*((?i:TEST))(?=\\s|$)\\s*(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.test.iftest"
+            },
+            "2": {
+              "name": "entity.name.function.test.iftest"
+            }
+          }
+        },
+        {
+          "name": "meta.directive.input.iftest",
+          "match": "^\\s*((?i:INPUT))(?=\\s|$)\\s*(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.input.iftest"
+            },
+            "2": {
+              "name": "string.unquoted.input.iftest"
+            }
+          }
+        },
+        {
+          "name": "meta.directive.output.iftest",
+          "match": "^\\s*((?i:OUTPUT))(?=\\s|$)\\s*(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.output.iftest"
+            },
+            "2": {
+              "name": "string.unquoted.output.iftest"
+            }
+          }
+        },
+        {
+          "name": "meta.directive.expect.iftest",
+          "match": "^\\s*((?i:EXPECT))(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.expect.iftest"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

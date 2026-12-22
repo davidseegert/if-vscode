@@ -23,7 +23,7 @@
         ["\"", "\""]
     ],
     "indentationRules": {
-        "increaseIndentPattern": "^\\s*(@|!|\\?|~|%|>|[0-9]+\\s+).*",
+        "increaseIndentPattern": "^\\s*(@|!|\\?|~|%|>|TEST\\b|[0-9]+\\s+).*",
         "decreaseIndentPattern": "^\\s*(~|\\bend\\b).*"
     }
 }

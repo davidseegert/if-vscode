@@ -1,7 +1,7 @@
 {
     "name": "interactive-fiction-syntax",
-    "displayName": "Interactive Fiction (.if)",
-    "description": "Syntax highlighting and Language Server (LSP) client for Interactive Fiction (.if) files. Requires if-lang (if or if-lsp) on PATH for language features.",
+    "displayName": "Interactive Fiction (.if, .iftest)",
+    "description": "Syntax highlighting and Language Server (LSP) client for Interactive Fiction (.if) files and .iftest story tests. Requires if-lang (if or if-lsp) on PATH for language features.",
     "version": "0.1.0",
     "publisher": "davidseegert",
     "license": "MIT",
@@ -29,11 +29,20 @@
             "aliases": ["Interactive Fiction", "if"],
             "extensions": [".if"],
             "configuration": "./language-configuration.json"
+        }, {
+            "id": "iftest",
+            "aliases": ["Interactive Fiction Test", "iftest"],
+            "extensions": [".iftest"],
+            "configuration": "./language-configuration.json"
         }],
         "grammars": [{
             "language": "if",
             "scopeName": "source.if",
             "path": "./syntaxes/if.tmLanguage.json"
+        }, {
+            "language": "iftest",
+            "scopeName": "source.iftest",
+            "path": "./syntaxes/iftest.tmLanguage.json"
         }],
         "commands": [{
             "command": "if.restartLanguageServer",

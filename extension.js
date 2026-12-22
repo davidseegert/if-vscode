@@ -55,7 +55,15 @@ class LSPClient {
         const config = vscode.workspace.getConfiguration('if');
         const customPath = config.get('languageServer.path');
         if (customPath && customPath.trim() !== '') {
-            return commandForPath(customPath.trim());
+            const trimmed = customPath.trim();
+            if (!isExecutableFile(trimmed)) {
+                const message = `Configured "if.languageServer.path" is not executable: ${trimmed}`;
+                this.output.appendLine(message);
+                vscode.window.showWarningMessage(message);
+                this._warnedMissing = true;
+                return null;
+            }
+            return commandForPath(trimmed);
         }
 
         const folders = vscode.workspace.workspaceFolders;
@@ -90,11 +98,14 @@ class LSPClient {
     }
 
     async start() {
+        this._warnedMissing = false;
         const resolved = this.resolveServerCommand();
         if (!resolved) {
-            const message = 'Interactive Fiction language server not found. Install if-lang (if or if-lsp) and make sure it is on PATH, or set "if.languageServer.path".';
-            this.output.appendLine(message);
-            vscode.window.showWarningMessage(message);
+            if (!this._warnedMissing) {
+                const message = 'Interactive Fiction language server not found. Install if-lang (if or if-lsp) and make sure it is on PATH, or set "if.languageServer.path".';
+                this.output.appendLine(message);
+                vscode.window.showWarningMessage(message);
+            }
             return false;
         }
         const { command, args } = resolved;
@@ -111,6 +122,11 @@ class LSPClient {
 
         this.proc.on('error', (err) => {
             this.output.appendLine(`Language server error: ${err.message}`);
+            for (const [, p] of this.pending) {
+                p.reject(err);
+            }
+            this.pending.clear();
+            this.proc = null;
         });
 
         this.proc.on('exit', (code) => {
@@ -136,12 +152,18 @@ class LSPClient {
             ? folders.map((f) => ({ uri: f.uri.toString(), name: f.name }))
             : [];
 
-        const initResult = await this.sendRequest('initialize', {
-            processId: process.pid,
-            rootUri,
-            workspaceFolders,
-            capabilities: {}
-        });
+        let initResult;
+        try {
+            initResult = await this.sendRequest('initialize', {
+                processId: process.pid,
+                rootUri,
+                workspaceFolders,
+                capabilities: {}
+            });
+        } catch (err) {
+            this.output.appendLine(`Language server initialization failed: ${err.message}`);
+            return false;
+        }
 
         this.checkVersionCompatibility(initResult);
         this.sendNotification('initialized', {});
@@ -378,9 +400,11 @@ async function activate(context) {
         vscode.commands.registerCommand('if.restartLanguageServer', async () => {
             await client.stop();
             diagnosticCollection.clear();
-            await client.start();
-            vscode.workspace.textDocuments.forEach(syncOpenDoc);
-            vscode.window.showInformationMessage('Interactive Fiction Language Server restarted.');
+            const started = await client.start();
+            if (started) {
+                vscode.workspace.textDocuments.forEach(syncOpenDoc);
+                vscode.window.showInformationMessage('Interactive Fiction Language Server restarted.');
+            }
         }),
         vscode.languages.registerCompletionItemProvider(
             'if',
