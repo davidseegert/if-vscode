@@ -40,7 +40,7 @@ Or manually:
 
 ```bash
 npx --yes @vscode/vsce package
-code --install-extension interactive-fiction-syntax-0.1.0.vsix
+code --install-extension interactive-fiction-syntax-0.1.1.vsix
 ```
 
 ## License

@@ -7,31 +7,34 @@
       "include": "#comments"
     },
     {
-      "include": "#strings"
+      "include": "#preformatted"
+    },
+    {
+      "include": "#variable-definitions"
+    },
+    {
+      "include": "#object-definition"
+    },
+    {
+      "include": "#command-definition"
+    },
+    {
+      "include": "#word-definition"
+    },
+    {
+      "include": "#choice-prompt"
+    },
+    {
+      "include": "#control-lines"
     },
     {
       "include": "#protocol"
     },
     {
-      "include": "#preformatted"
+      "include": "#prose-variable"
     },
     {
-      "include": "#command-placeholders"
-    },
-    {
-      "include": "#keywords"
-    },
-    {
-      "include": "#entities"
-    },
-    {
-      "include": "#builtins"
-    },
-    {
-      "include": "#operators"
-    },
-    {
-      "include": "#constants"
+      "include": "#prose-continuation"
     }
   ],
   "repository": {
@@ -39,40 +42,363 @@
       "patterns": [
         {
           "name": "comment.line.apostrophe.if",
-          "match": "(?:^\\s*|(?<=\\s))'.*$"
+          "match": "^[ \\t]*'[ \\t].*$"
         }
       ]
     },
-    "strings": {
+    "preformatted": {
       "patterns": [
         {
-          "name": "string.quoted.double.if",
-          "begin": "\"",
-          "end": "\"",
+          "name": "meta.preformatted.if",
+          "begin": "^[ \\t]*(\\|)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.preformatted.if"
+            }
+          },
+          "end": "$",
           "patterns": [
             {
-              "name": "constant.character.escape.if",
-              "match": "\\\\."
+              "include": "#protocol"
             },
             {
-              "name": "variable.other.interpolated.global.if",
-              "match": "\\.\\.(?:\\$\\$|\\$|\\&)[\\p{L}\\p{N}_]+"
+              "include": "#prose-variable"
+            }
+          ]
+        }
+      ]
+    },
+    "variable-definitions": {
+      "patterns": [
+        {
+          "name": "meta.variable.definition.persistent.if",
+          "begin": "^[ \\t]*(\\$)([ \\t]+)([\\p{L}\\p{N}_]+)(?=[ \\t]+\\S)",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.other.if"
+            },
+            "3": {
+              "name": "variable.other.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#script-expression"
+            }
+          ]
+        },
+        {
+          "name": "meta.variable.definition.temporary.if",
+          "begin": "^[ \\t]*(&)([ \\t]+)([\\p{L}\\p{N}_]+)(?=[ \\t]+\\S)",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.other.temp.if"
+            },
+            "3": {
+              "name": "variable.other.temp.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#script-expression"
+            }
+          ]
+        }
+      ]
+    },
+    "object-definition": {
+      "patterns": [
+        {
+          "name": "meta.object.definition.if",
+          "begin": "^[ \\t]*(@)([ \\t]+)([\\p{L}\\p{N}_]+)",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.type.object.if"
+            },
+            "3": {
+              "name": "entity.name.type.class.object.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#object-optional-words"
             },
             {
-              "name": "variable.language.system.interpolated.if",
-              "match": "(?:\\$_[\\p{L}\\p{N}_]+|#_hidden)\\b"
+              "include": "#object-inheritance"
+            }
+          ]
+        }
+      ]
+    },
+    "object-optional-words": {
+      "patterns": [
+        {
+          "name": "meta.object.optional-words.if",
+          "match": "(,)([ \\t]*)([\\p{L}\\p{N}_]+(?:[ \\t]+[\\p{L}\\p{N}_]+)*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.comma.if"
+            },
+            "3": {
+              "name": "entity.other.attribute-name.object.adjective.if"
+            }
+          }
+        }
+      ]
+    },
+    "object-inheritance": {
+      "patterns": [
+        {
+          "name": "meta.object.inheritance.if",
+          "match": "(<)([ \\t]*)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.other.inherited-class.if"
+            },
+            "3": {
+              "name": "entity.other.inherited-class.if"
+            }
+          }
+        }
+      ]
+    },
+    "command-definition": {
+      "patterns": [
+        {
+          "name": "meta.command.definition.if",
+          "begin": "^[ \\t]*(!)([ \\t]+)",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.function.command.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#typed-placeholder"
             },
             {
-              "name": "variable.other.interpolated.compound.if",
-              "match": "(?:#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?|@@?[\\p{L}\\p{N}_]+)\\$[\\p{L}\\p{N}_]+"
+              "include": "#anonymous-placeholder"
             },
             {
-              "name": "variable.other.constant.global.interpolated.if",
-              "match": "\\$\\$[\\p{L}\\p{N}_]+"
+              "include": "#object-reference-patterns"
             },
             {
-              "name": "variable.other.interpolated.if",
-              "match": "(?:\\$|\\&)[\\p{L}\\p{N}_]+"
+              "include": "#room-reference"
+            },
+            {
+              "name": "constant.language.placeholder.if",
+              "match": "(?<![\\p{L}\\p{N}_])_(?![\\p{L}\\p{N}_])"
+            },
+            {
+              "name": "punctuation.separator.comma.if",
+              "match": ","
+            },
+            {
+              "name": "entity.name.function.command.if",
+              "match": "[\\p{L}\\p{N}_]+"
+            }
+          ]
+        }
+      ]
+    },
+    "word-definition": {
+      "patterns": [
+        {
+          "name": "meta.word.definition.if",
+          "begin": "^[ \\t]*(\\^)([ \\t]+)([\\p{L}\\p{N}_]+)",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.function.word.if"
+            },
+            "3": {
+              "name": "entity.name.function.word.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#typed-placeholder"
+            },
+            {
+              "include": "#temp-variable-reference"
+            },
+            {
+              "name": "keyword.operator.variadic.if",
+              "match": "\\.\\.\\."
+            }
+          ]
+        }
+      ]
+    },
+    "choice-prompt": {
+      "patterns": [
+        {
+          "name": "meta.choice.prompt.if",
+          "begin": "^[ \\t]*(>)(?=[ \\t]|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.choice.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#typed-placeholder"
+            },
+            {
+              "include": "#anonymous-placeholder"
+            },
+            {
+              "include": "#protocol"
+            },
+            {
+              "include": "#prose-variable"
+            },
+            {
+              "include": "#prose-continuation"
+            }
+          ]
+        }
+      ]
+    },
+    "control-lines": {
+      "patterns": [
+        {
+          "include": "#loop-iterator"
+        },
+        {
+          "include": "#loop-while"
+        },
+        {
+          "include": "#conditional-if"
+        },
+        {
+          "include": "#conditional-else"
+        },
+        {
+          "include": "#script-clear"
+        },
+        {
+          "include": "#script-preserve"
+        }
+      ]
+    },
+    "loop-iterator": {
+      "patterns": [
+        {
+          "name": "meta.loop.iterator.if",
+          "begin": "^[ \\t]*(%)([\\p{L}\\p{N}_]+)(?=[ \\t]|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.loop.iterator.if"
+            },
+            "2": {
+              "name": "variable.other.loop.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#script-expression"
+            }
+          ]
+        }
+      ]
+    },
+    "loop-while": {
+      "patterns": [
+        {
+          "name": "meta.loop.while.if",
+          "begin": "^[ \\t]*(%)(?=[ \\t]|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.loop.while.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#script-expression"
+            }
+          ]
+        }
+      ]
+    },
+    "conditional-if": {
+      "patterns": [
+        {
+          "name": "meta.conditional.if.if",
+          "begin": "^[ \\t]*(\\?)(?=[ \\t]|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.conditional.if.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#script-expression"
+            }
+          ]
+        }
+      ]
+    },
+    "conditional-else": {
+      "patterns": [
+        {
+          "name": "meta.conditional.else.if",
+          "begin": "^[ \\t]*(~)(?=[ \\t]|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.conditional.else.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#script-expression"
+            }
+          ]
+        }
+      ]
+    },
+    "script-clear": {
+      "patterns": [
+        {
+          "name": "meta.script.clear.if",
+          "begin": "^[ \\t]*(:)(?=[ \\t]|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.script.clear.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#script-expression"
+            }
+          ]
+        }
+      ]
+    },
+    "script-preserve": {
+      "patterns": [
+        {
+          "name": "meta.script.preserve.if",
+          "begin": "^[ \\t]*(;)(?=[ \\t]|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.script.preserve.if"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#script-expression"
             }
           ]
         }
@@ -82,8 +408,7 @@
       "patterns": [
         {
           "name": "meta.tag.protocol.if",
-          "contentName": "entity.name.tag.protocol.if",
-          "begin": "(<#)(\\s*/?[\\p{L}\\p{N}_]+)",
+          "begin": "(<#)([ \\t]*/?[A-Za-z0-9_\\u00C0-\\uFFFF]+)",
           "beginCaptures": {
             "1": {
               "name": "punctuation.definition.tag.begin.if"
@@ -101,77 +426,21 @@
           "patterns": [
             {
               "name": "constant.other.color.rgb-value.if",
-              "match": "#[0-9a-fA-F]{3,8}"
+              "match": "#[0-9a-fA-F]{3,8}\\b"
             },
             {
-              "name": "variable.language.system.interpolated.if",
-              "match": "(?:\\$_[\\p{L}\\p{N}_]+|#_hidden)\\b"
+              "name": "constant.numeric.integer.if",
+              "match": "\\b[0-9]+\\b"
             },
             {
-              "name": "variable.other.interpolated.compound.if",
-              "match": "(?:#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?|@@?[\\p{L}\\p{N}_]+)\\$[\\p{L}\\p{N}_]+"
-            },
-            {
-              "name": "variable.other.constant.global.interpolated.if",
-              "match": "\\$\\$[\\p{L}\\p{N}_]+"
-            },
-            {
-              "name": "variable.other.interpolated.if",
-              "match": "(?:\\$|\\&)[\\p{L}\\p{N}_]+"
+              "include": "#prose-variable"
             }
           ]
         }
       ]
     },
-    "preformatted": {
+    "typed-placeholder": {
       "patterns": [
-        {
-          "name": "meta.preformatted.if",
-          "begin": "^\\s*(\\|)",
-          "end": "$",
-          "beginCaptures": {
-            "1": {
-              "name": "punctuation.definition.preformatted.if"
-            }
-          },
-          "patterns": [
-            {
-              "name": "variable.language.system.if",
-              "match": "(?:\\$_[\\p{L}\\p{N}_]+|#_hidden)\\b"
-            },
-            {
-              "name": "variable.other.compound.if",
-              "match": "(?:#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?|@@?[\\p{L}\\p{N}_]+)\\$[\\p{L}\\p{N}_]+"
-            },
-            {
-              "name": "variable.other.constant.global.if",
-              "match": "\\$\\$[\\p{L}\\p{N}_]+"
-            },
-            {
-              "name": "variable.other.if",
-              "match": "(?:\\$|\\&)[\\p{L}\\p{N}_]+"
-            }
-          ]
-        }
-      ]
-    },
-    "command-placeholders": {
-      "patterns": [
-        {
-          "name": "meta.placeholder.command.anonymous.if",
-          "match": "(<)((?i:text|word|number|float|object))(>)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.placeholder.begin.if"
-            },
-            "2": {
-              "name": "storage.type.placeholder.if"
-            },
-            "3": {
-              "name": "punctuation.definition.placeholder.end.if"
-            }
-          }
-        },
         {
           "name": "meta.placeholder.command.if",
           "match": "(<)((?i:text|word|number|float|password|object|integer|int|string|boolean|bool|room))(\\$\\$|\\$|&)([\\p{L}\\p{N}_]+)(:[^\\s>]+)?(>)",
@@ -183,7 +452,7 @@
               "name": "storage.type.placeholder.if"
             },
             "3": {
-              "name": "punctuation.definition.variable.if"
+              "name": "variable.parameter.placeholder.if"
             },
             "4": {
               "name": "variable.parameter.placeholder.if"
@@ -195,153 +464,298 @@
               "name": "punctuation.definition.placeholder.end.if"
             }
           }
-        },
-        {
-          "name": "keyword.operator.ellipsis.if",
-          "match": "\\.\\.\\."
         }
       ]
     },
-    "keywords": {
+    "anonymous-placeholder": {
       "patterns": [
         {
-          "match": "^\\s*(:)(?=\\s|$)",
+          "name": "meta.placeholder.command.anonymous.if",
+          "match": "(<)((?i:text|word|number|float|password|object|integer|int|string|boolean|bool|room))(>)",
           "captures": {
             "1": {
-              "name": "keyword.control.script.clear.if"
-            }
-          }
-        },
-        {
-          "match": "^\\s*(;)(?=\\s|$)",
-          "captures": {
-            "1": {
-              "name": "keyword.control.script.preserve.if"
-            }
-          }
-        },
-        {
-          "match": "^\\s*(\\?)(?=\\s|$)",
-          "captures": {
-            "1": {
-              "name": "keyword.control.conditional.if.if"
-            }
-          }
-        },
-        {
-          "match": "^\\s*(~)(?=\\s|$)",
-          "captures": {
-            "1": {
-              "name": "keyword.control.conditional.else.if"
-            }
-          }
-        },
-        {
-          "match": "^\\s*(%)([\\p{L}\\p{N}_]+)\\b",
-          "captures": {
-            "1": {
-              "name": "keyword.control.loop.iterator.if"
+              "name": "punctuation.definition.placeholder.begin.if"
             },
             "2": {
-              "name": "variable.other.loop.if"
-            }
-          }
-        },
-        {
-          "match": "^\\s*(%)(?=\\s|$)",
-          "captures": {
-            "1": {
-              "name": "keyword.control.loop.while.if"
-            }
-          }
-        },
-        {
-          "match": "^\\s*(>)(?=\\s|$)",
-          "captures": {
-            "1": {
-              "name": "keyword.control.choice.if"
-            }
-          }
-        },
-        {
-          "match": "(?:^\\s*|(?<=\\s)|(?=\\s|$))\\.\\.",
-          "name": "keyword.operator.continuation.if"
-        }
-      ]
-    },
-    "entities": {
-      "patterns": [
-        {
-          "match": "(\\.\\.)(\\$\\$|\\$|&)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "keyword.operator.continuation.if"
-            },
-            "2": {
-              "name": "punctuation.definition.variable.parent.if"
+              "name": "storage.type.placeholder.if"
             },
             "3": {
-              "name": "variable.other.constant.global.if"
+              "name": "punctuation.definition.placeholder.end.if"
             }
           }
-        },
+        }
+      ]
+    },
+    "word-reference": {
+      "patterns": [
         {
-          "match": "(~)(#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?\\^[\\p{L}\\p{N}_]+|@@?[\\p{L}\\p{N}_]+\\^[\\p{L}\\p{N}_]+|\\^\\^?[\\p{L}\\p{N}_]+|[\\p{L}\\p{N}_]+)",
+          "match": "(~)((?:#[\\p{L}\\p{N}_]+(?:@@?[\\p{L}\\p{N}_]+)?|@@?[\\p{L}\\p{N}_]+)?\\^[\\p{L}\\p{N}_]+|\\^\\^?[\\p{L}\\p{N}_]+|[\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
-              "name": "punctuation.definition.reference.if"
+              "name": "entity.name.function.word.ref.if"
             },
             "2": {
               "name": "entity.name.function.word.ref.if"
             }
           }
-        },
+        }
+      ]
+    },
+    "scoped-word-call": {
+      "patterns": [
         {
           "match": "(#)([\\p{L}\\p{N}_]+)(@@?)([\\p{L}\\p{N}_]+)(\\^)([\\p{L}\\p{N}_]+)",
           "captures": {
-            "1": { "name": "punctuation.definition.room.if" },
-            "2": { "name": "entity.name.section.room.if" },
-            "3": { "name": "punctuation.definition.object.if" },
-            "4": { "name": "entity.name.type.object.if" },
-            "5": { "name": "punctuation.definition.word.if" },
-            "6": { "name": "entity.name.function.word.if" }
-          }
-        },
-        {
-          "match": "(#)([\\p{L}\\p{N}_]+)(\\^)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": { "name": "punctuation.definition.room.if" },
-            "2": { "name": "entity.name.section.room.if" },
-            "3": { "name": "punctuation.definition.word.if" },
-            "4": { "name": "entity.name.function.word.if" }
-          }
-        },
-        {
-          "match": "(@@?)([\\p{L}\\p{N}_]+)(\\^)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": { "name": "punctuation.definition.object.if" },
-            "2": { "name": "entity.name.type.object.if" },
-            "3": { "name": "punctuation.definition.word.if" },
-            "4": { "name": "entity.name.function.word.if" }
-          }
-        },
-        {
-          "match": "(#)([\\p{L}\\p{N}_]+)(@@?)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
-          "captures": {
             "1": {
-              "name": "punctuation.definition.room.if"
+              "name": "entity.name.type.room.if"
             },
             "2": {
-              "name": "entity.name.section.room.if"
+              "name": "entity.name.type.room.if"
             },
             "3": {
-              "name": "punctuation.definition.object.if"
+              "name": "entity.name.type.object.if"
             },
             "4": {
               "name": "entity.name.type.object.if"
             },
             "5": {
-              "name": "punctuation.definition.variable.if"
+              "name": "entity.name.function.word.if"
+            },
+            "6": {
+              "name": "entity.name.function.word.if"
+            }
+          }
+        },
+        {
+          "match": "(#)([\\p{L}\\p{N}_]+)(\\^)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.room.if"
+            },
+            "2": {
+              "name": "entity.name.type.room.if"
+            },
+            "3": {
+              "name": "entity.name.function.word.if"
+            },
+            "4": {
+              "name": "entity.name.function.word.if"
+            }
+          }
+        },
+        {
+          "match": "(@@?)([\\p{L}\\p{N}_]+)(\\^)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.object.if"
+            },
+            "2": {
+              "name": "entity.name.type.object.if"
+            },
+            "3": {
+              "name": "entity.name.function.word.if"
+            },
+            "4": {
+              "name": "entity.name.function.word.if"
+            }
+          }
+        }
+      ]
+    },
+    "explicit-word-call": {
+      "patterns": [
+        {
+          "match": "(\\^\\^?)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.word.if"
+            },
+            "2": {
+              "name": "entity.name.function.word.if"
+            }
+          }
+        }
+      ]
+    },
+    "object-command-ref": {
+      "patterns": [
+        {
+          "match": "(@@?)([\\p{L}\\p{N}_]+)(!)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.object.if"
+            },
+            "2": {
+              "name": "entity.name.type.object.if"
+            },
+            "3": {
+              "name": "entity.name.function.command.if"
+            },
+            "4": {
+              "name": "entity.name.function.command.if"
+            }
+          }
+        }
+      ]
+    },
+    "room-scoped-object-ref": {
+      "patterns": [
+        {
+          "match": "(#)([\\p{L}\\p{N}_]+)(@@?)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.room.if"
+            },
+            "2": {
+              "name": "entity.name.type.room.if"
+            },
+            "3": {
+              "name": "entity.name.type.object.if"
+            },
+            "4": {
+              "name": "entity.name.type.object.if"
+            }
+          }
+        }
+      ]
+    },
+    "global-object-ref": {
+      "patterns": [
+        {
+          "match": "(@@)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.object.if"
+            },
+            "2": {
+              "name": "entity.name.type.object.if"
+            }
+          }
+        }
+      ]
+    },
+    "object-ref": {
+      "patterns": [
+        {
+          "match": "(@)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.object.if"
+            },
+            "2": {
+              "name": "entity.name.type.object.if"
+            }
+          }
+        }
+      ]
+    },
+    "room-reference": {
+      "patterns": [
+        {
+          "match": "(#)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.room.if"
+            },
+            "2": {
+              "name": "entity.name.type.room.if"
+            }
+          }
+        }
+      ]
+    },
+    "object-reference-patterns": {
+      "patterns": [
+        {
+          "include": "#room-scoped-object-ref"
+        },
+        {
+          "include": "#global-object-ref"
+        },
+        {
+          "include": "#object-ref"
+        }
+      ]
+    },
+    "temp-variable-reference": {
+      "patterns": [
+        {
+          "match": "(&)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "variable.other.temp.if"
+            },
+            "2": {
+              "name": "variable.other.temp.if"
+            }
+          }
+        }
+      ]
+    },
+    "global-variable-reference": {
+      "patterns": [
+        {
+          "match": "(\\$\\$)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "variable.other.constant.global.if"
+            },
+            "2": {
+              "name": "variable.other.constant.global.if"
+            }
+          }
+        }
+      ]
+    },
+    "system-variable-reference": {
+      "patterns": [
+        {
+          "match": "(\\$)(_[A-Za-z0-9_\\u00C0-\\uFFFF]+)",
+          "captures": {
+            "1": {
+              "name": "variable.language.system.if"
+            },
+            "2": {
+              "name": "variable.language.system.if"
+            }
+          }
+        }
+      ]
+    },
+    "persistent-variable-reference": {
+      "patterns": [
+        {
+          "match": "(\\$)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "variable.other.if"
+            },
+            "2": {
+              "name": "variable.other.if"
+            }
+          }
+        }
+      ]
+    },
+    "prose-variable": {
+      "patterns": [
+        {
+          "match": "(#)([\\p{L}\\p{N}_]+)(@@?)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.room.if"
+            },
+            "2": {
+              "name": "entity.name.type.room.if"
+            },
+            "3": {
+              "name": "entity.name.type.object.if"
+            },
+            "4": {
+              "name": "entity.name.type.object.if"
+            },
+            "5": {
+              "name": "variable.other.member.if"
             },
             "6": {
               "name": "variable.other.member.if"
@@ -349,33 +763,16 @@
           }
         },
         {
-          "match": "(#)([\\p{L}\\p{N}_]+)(@@?)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.room.if"
-            },
-            "2": {
-              "name": "entity.name.section.room.if"
-            },
-            "3": {
-              "name": "punctuation.definition.object.if"
-            },
-            "4": {
-              "name": "entity.name.type.object.if"
-            }
-          }
-        },
-        {
           "match": "(#)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
-              "name": "punctuation.definition.room.if"
+              "name": "entity.name.type.room.if"
             },
             "2": {
-              "name": "entity.name.section.room.if"
+              "name": "entity.name.type.room.if"
             },
             "3": {
-              "name": "punctuation.definition.variable.if"
+              "name": "variable.other.room.if"
             },
             "4": {
               "name": "variable.other.room.if"
@@ -383,16 +780,16 @@
           }
         },
         {
-          "match": "(@@?)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
+          "match": "(@@)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
-              "name": "punctuation.definition.object.if"
+              "name": "entity.name.type.object.if"
             },
             "2": {
               "name": "entity.name.type.object.if"
             },
             "3": {
-              "name": "punctuation.definition.variable.if"
+              "name": "variable.other.member.if"
             },
             "4": {
               "name": "variable.other.member.if"
@@ -400,204 +797,121 @@
           }
         },
         {
-          "match": "(@@?)([\\p{L}\\p{N}_]+)(!)([\\p{L}\\p{N}_]+)",
+          "match": "(@)([\\p{L}\\p{N}_]+)(\\$)([\\p{L}\\p{N}_]+)",
           "captures": {
             "1": {
-              "name": "punctuation.definition.object.if"
+              "name": "entity.name.type.object.if"
             },
             "2": {
               "name": "entity.name.type.object.if"
             },
             "3": {
-              "name": "punctuation.definition.command.if"
+              "name": "variable.other.member.if"
             },
             "4": {
-              "name": "entity.name.function.command.if"
+              "name": "variable.other.member.if"
             }
           }
         },
         {
-          "match": "(\\$)([\\p{L}\\p{N}_]+)(@)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.variable.if"
-            },
-            "2": {
-              "name": "variable.other.if"
-            },
-            "3": {
-              "name": "punctuation.definition.object.if"
-            },
-            "4": {
-              "name": "entity.name.type.object.if"
-            }
-          }
+          "include": "#global-variable-reference"
         },
         {
-          "match": "^\\s*(@@?)\\s*([\\p{L}\\p{N}_]+)(?:\\s*(,)\\s*([\\p{L}\\p{N}_\\s]+?))?(?=\\s*<|\\s*$|\\s*')",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.object.if"
-            },
-            "2": {
-              "name": "entity.name.type.class.object.if"
-            },
-            "3": {
-              "name": "punctuation.separator.comma.if"
-            },
-            "4": {
-              "name": "entity.other.attribute-name.object.adjective.if"
-            }
-          }
+          "include": "#system-variable-reference"
         },
         {
-          "begin": "^\\s*(\\^)\\s*([\\p{L}\\p{N}_]+)",
-          "beginCaptures": {
-            "1": {
-              "name": "punctuation.definition.word.if"
-            },
-            "2": {
-              "name": "entity.name.function.word.if"
-            }
-          },
-          "end": "$|(?=')",
+          "include": "#persistent-variable-reference"
+        },
+        {
+          "include": "#temp-variable-reference"
+        }
+      ]
+    },
+    "prose-continuation": {
+      "patterns": [
+        {
+          "name": "keyword.operator.continuation.if",
+          "match": "\\.\\.(?!\\.)"
+        },
+        {
+          "name": "constant.character.escape.linebreak.if",
+          "match": "(?:\\\\n)+"
+        }
+      ]
+    },
+    "script-expression": {
+      "patterns": [
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#protocol"
+        },
+        {
+          "include": "#typed-placeholder"
+        },
+        {
+          "include": "#anonymous-placeholder"
+        },
+        {
+          "include": "#word-reference"
+        },
+        {
+          "include": "#scoped-word-call"
+        },
+        {
+          "include": "#explicit-word-call"
+        },
+        {
+          "include": "#object-command-ref"
+        },
+        {
+          "include": "#object-reference-patterns"
+        },
+        {
+          "include": "#room-reference"
+        },
+        {
+          "include": "#global-variable-reference"
+        },
+        {
+          "include": "#system-variable-reference"
+        },
+        {
+          "include": "#persistent-variable-reference"
+        },
+        {
+          "include": "#temp-variable-reference"
+        },
+        {
+          "include": "#builtins"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#bare-word"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.if",
+          "begin": "\\\"",
+          "end": "\\\"|$",
           "patterns": [
             {
-              "match": "(<)(?i:number|integer|int|float|string|text|boolean|bool|room|object|word)(&)([\\p{L}\\p{N}_]+)(>)",
-              "captures": {
-                "1": {
-                  "name": "punctuation.definition.tag.begin.if"
-                },
-                "2": {
-                  "name": "punctuation.definition.variable.temp.if"
-                },
-                "3": {
-                  "name": "variable.other.temp.if"
-                },
-                "4": {
-                  "name": "punctuation.definition.tag.end.if"
-                }
-              },
-              "name": "variable.parameter.typed.if"
+              "name": "constant.character.escape.if",
+              "match": "\\\\."
             },
             {
-              "match": "(&)([\\p{L}\\p{N}_]+)",
-              "captures": {
-                "1": {
-                  "name": "punctuation.definition.variable.temp.if"
-                },
-                "2": {
-                  "name": "variable.other.temp.if"
-                }
-              }
-            },
-            {
-              "match": "(?<=\\s)\\.\\.\\.(?=\\s|$|')",
-              "name": "keyword.operator.variadic.if"
+              "include": "#prose-variable"
             }
           ]
-        },
-        {
-          "match": "(\\^\\^?)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.word.if"
-            },
-            "2": {
-              "name": "entity.name.function.word.if"
-            }
-          }
-        },
-        {
-          "match": "^\\s*(!)\\s*([\\p{L}\\p{N}_]+(?:\\s+[\\p{L}\\p{N}_]+)*)(?:\\s*(,)\\s*([\\p{L}\\p{N}_]+(?:\\s+[\\p{L}\\p{N}_]+)*))?",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.command.if"
-            },
-            "2": {
-              "name": "entity.name.function.command.if"
-            },
-            "3": {
-              "name": "punctuation.separator.comma.if"
-            },
-            "4": {
-              "name": "entity.name.function.command.if"
-            }
-          }
-        },
-        {
-          "match": "(\\$_[\\p{L}\\p{N}_]+)\\b",
-          "name": "variable.language.system.if"
-        },
-        {
-          "match": "(#_hidden)\\b",
-          "name": "variable.language.command.if"
-        },
-        {
-          "match": "(\\$\\$)\\s*([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.variable.global.if"
-            },
-            "2": {
-              "name": "variable.other.constant.global.if"
-            }
-          }
-        },
-        {
-          "match": "(&)\\s*([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.variable.temp.if"
-            },
-            "2": {
-              "name": "variable.other.temp.if"
-            }
-          }
-        },
-        {
-          "match": "(\\$)\\s*([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.variable.if"
-            },
-            "2": {
-              "name": "variable.other.if"
-            }
-          }
-        },
-        {
-          "match": "(#)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.room.if"
-            },
-            "2": {
-              "name": "entity.name.section.room.if"
-            }
-          }
-        },
-        {
-          "match": "(@@?)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.object.if"
-            },
-            "2": {
-              "name": "entity.name.type.object.if"
-            }
-          }
-        },
-        {
-          "match": "(!)([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.command.if"
-            },
-            "2": {
-              "name": "entity.name.function.command.if"
-            }
-          }
         }
       ]
     },
@@ -629,29 +943,6 @@
         }
       ]
     },
-    "operators": {
-      "patterns": [
-        {
-          "match": "(<)\\s*([\\p{L}\\p{N}_]+)",
-          "captures": {
-            "1": {
-              "name": "keyword.operator.inheritance.if"
-            },
-            "2": {
-              "name": "entity.other.inherited-class.if"
-            }
-          }
-        },
-        {
-          "name": "keyword.operator.comparison.if",
-          "match": "(?:(?<=\\s)|^)(!=|<=|>=|=|<|>)(?=\\s|$)"
-        },
-        {
-          "name": "keyword.operator.arithmetic.if",
-          "match": "(?:(?<=\\s)|^)(\\+|-|\\*|\\/)(?=\\s|$)"
-        }
-      ]
-    },
     "constants": {
       "patterns": [
         {
@@ -671,11 +962,11 @@
         },
         {
           "name": "constant.numeric.float.if",
-          "match": "\\b[0-9]+\\.[0-9]+\\b"
+          "match": "(?<![\\w.])-?[0-9]+\\.[0-9]+\\b"
         },
         {
           "name": "constant.numeric.integer.if",
-          "match": "\\b[0-9]+\\b"
+          "match": "(?<![\\w.])-?[0-9]+\\b"
         },
         {
           "name": "constant.language.boolean.if",
@@ -684,14 +975,42 @@
         {
           "name": "constant.language.error.if",
           "match": "\\bERROR\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.if",
+          "match": "!=|<=|>=|[=<>]"
         },
         {
-          "name": "constant.language.location.if",
-          "match": "\\b_inventory\\b"
+          "name": "keyword.operator.arithmetic.if",
+          "match": "[+\\-*/]"
         },
         {
-          "name": "constant.character.escape.linebreak.if",
-          "match": "(?:\\\\n)+|\\\\(?=\\s|$)"
+          "name": "keyword.operator.range.if",
+          "match": "\\.\\."
+        },
+        {
+          "name": "punctuation.section.parens.begin.if",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.if",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.separator.comma.if",
+          "match": ","
+        }
+      ]
+    },
+    "bare-word": {
+      "patterns": [
+        {
+          "name": "entity.name.function.word.if",
+          "match": "[\\p{L}\\p{N}_]+"
         }
       ]
     }
