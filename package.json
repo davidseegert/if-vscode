@@ -2,7 +2,7 @@
     "name": "interactive-fiction-syntax",
     "displayName": "Interactive Fiction (.if, .iftest)",
     "description": "Syntax highlighting and Language Server (LSP) client for Interactive Fiction (.if) files and .iftest story tests. Requires if-lang (if or if-lsp) on PATH for language features.",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "publisher": "davidseegert",
     "license": "MIT",
     "repository": {

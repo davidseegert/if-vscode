@@ -72,7 +72,7 @@
       "patterns": [
         {
           "name": "meta.variable.definition.persistent.if",
-          "begin": "^[ \\t]*(\\$)([ \\t]+)([\\p{L}\\p{N}_]+)(?=[ \\t]+\\S)",
+          "begin": "^[ \\t]*(\\$\\*?)([ \\t]+)([\\p{L}\\p{N}_]+)(?=[ \\t]+\\S)",
           "beginCaptures": {
             "1": {
               "name": "variable.other.if"
@@ -112,7 +112,7 @@
       "patterns": [
         {
           "name": "meta.object.definition.if",
-          "begin": "^[ \\t]*(@)([ \\t]+)([\\p{L}\\p{N}_]+)",
+          "begin": "^[ \\t]*(@\\*?)([ \\t]+)([\\p{L}\\p{N}_]+)",
           "beginCaptures": {
             "1": {
               "name": "entity.name.type.object.if"
@@ -931,7 +931,7 @@
         },
         {
           "name": "support.function.builtin.inventory.if",
-          "match": "\\b(player_take|player_drop|player_use|player_has|player_inventory_print|player_inventory|ambiguous_objects|object_move|object_parent|object_inside|object_count|object_children_print|object_children|objects_here|object_moved|object_describe|room_name|object_name|current_room_name|current_object_name|object_hide|object_show)\\b"
+          "match": "\\b(player_take|player_drop|player_use|player_has|player_inventory_print|player_inventory|ambiguous_objects|object_move|object_parent|object_holder|object_inside|object_count|object_children_print|object_children|objects_here|object_moved|object_describe|room_name|object_name|current_room_name|current_object_name|object_hide|object_show)\\b"
         },
         {
           "name": "support.function.builtin.logic.if",
@@ -939,7 +939,7 @@
         },
         {
           "name": "support.function.builtin.mud.if",
-          "match": "\\b(mud_say|mud_emote|mud_give|mud_online|mud_whisper|mud_login|mud_create_user|mud_logout|mud_change_password|mud_delete_user|mud_change_username)\\b"
+          "match": "\\b(mud_say|mud_emote|mud_broadcast|mud_give|mud_online|mud_whisper|mud_login|mud_create_user|mud_logout|mud_change_password|mud_delete_user|mud_change_username)\\b"
         }
       ]
     },
